@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.21.0 (8 December 2026)
+
+### Added
+- Catalog Attribute Extractor page: a 56 second demo video and a screenshot of the n8n workflow.
+
+### Changed
+- Version labels for Catalog Attribute Extractor, Zero Results Fixer and Garage Quote Agent.
+
 ## 2.20.0 (23 November 2026)
 
 ### Changed

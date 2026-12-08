@@ -34,17 +34,21 @@
 <section class="p-hero">
   <div class="wrap">
     <a class="back" href="../#work">← All projects</a>
-    <div class="meta" style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag ver">v0.2.0</span><span class="tag">n8n</span><span class="tag confirmed">Run live with Claude</span></div>
+    <div class="meta" style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag ver">v0.2.1</span><span class="tag">n8n</span><span class="tag confirmed">Run live with Claude</span></div>
     <h1>Catalog Attribute Extractor</h1>
     <p class="lead">Shop filters only work if products have values for them, and most products in a large catalogue are missing some. An n8n workflow asks Claude to fill style, color, shape and material from the product text, with a quote as evidence. I scored it against a simple keyword matcher on real products whose values were hidden, to find out which values could go live without a person.</p>
     <div class="p-links"><a class="btn primary" href="https://kostasxeras.com/catalog-attribute-extractor/">See the results <span class="arrow">→</span></a><a class="btn" href="https://github.com/costasxeras-stack/catalog-attribute-extractor/blob/main/docs/case-study.md">Full case study</a><a class="btn" href="https://github.com/costasxeras-stack/catalog-attribute-extractor">Workflow and data</a></div>
-    <dl class="p-meta"><div><dt>Data</dt><dd>WANDS, 42,994 products</dd></div><div><dt>Scored</dt><dd>259 products, 379 values</dd></div><div><dt>Built in</dt><dd>n8n Cloud with Claude</dd></div><div><dt>Status</dt><dd>v0.2.0, results live</dd></div></dl>
+    <dl class="p-meta"><div><dt>Data</dt><dd>WANDS, 42,994 products</dd></div><div><dt>Scored</dt><dd>259 products, 379 values</dd></div><div><dt>Built in</dt><dd>n8n Cloud with Claude</dd></div><div><dt>Status</dt><dd>v0.2.1, results live</dd></div></dl>
   </div>
 </section>
 
 <div class="wrap p-body">
-  <nav class="toc" aria-label="On this page"><a href="#question">The question</a><a href="#approach">Approach</a><a href="#numbers">Headline numbers</a><a href="#findings">Findings</a><a href="#learned">What I learned as a PM</a><a href="#next">What I would do next</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#demo">Demo</a><a href="#question">The question</a><a href="#approach">Approach</a><a href="#numbers">Headline numbers</a><a href="#findings">Findings</a><a href="#learned">What I learned as a PM</a><a href="#next">What I would do next</a></nav>
   <article class="prose">
+    <section id="demo">
+      <h2>Demo</h2>
+      <figure><video controls muted playsinline preload="metadata" poster="../assets/img/cae-demo-poster.webp" width="1600" height="900"><source src="../assets/video/catalog-attribute-extractor-demo.mp4?v=2.21.0" type="video/mp4"></video><figcaption>A tour of the saved workflow file in n8n (not a live run), then the results page with the data from the run of 20 November 2026. 56 seconds, no sound.</figcaption></figure>
+    </section>
     <section id="question">
       <h2>The question</h2>
       <p>In the WANDS furniture catalogue, 42% of products have a usable style value, 28% a color, 23% a material and 18% a shape. A product without a value never appears when a shopper filters by it. Can AI fill these gaps, and which of its values can go live without a person checking them?</p>
@@ -52,6 +56,7 @@
     </section>
     <section id="approach">
       <h2>Approach</h2>
+      <figure><img src="../assets/img/cae-workflow.webp" alt="The extract workflow in n8n: products in, batches of ten, Claude, check answers, save for review, reply" loading="lazy" width="1600" height="768"><figcaption>The workflow, opened from the saved file. No credentials are connected in this copy, hence the red mark.</figcaption></figure>
       <ul>
         <li>Took 300 products that already have values, hid the values, and used them only for scoring. 20 other products were used to check the prompt.</li>
         <li>An n8n workflow sends ten products per call to Claude, which picks one value per attribute from a fixed list, or "not stated", with a quote from the text.</li>
